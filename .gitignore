@@ -1,16 +1,20 @@
 
 # Python
-__pycache__/
-*.py[cod]
 .venv/
 venv/
-.env
+__pycache__/
+*.py[cod]
 
-# Frontend
+# Environment variables and secrets
+.env
+.env.*
+
+# Node.js
 node_modules/
 dist/
 
-# IDE and operating system
+# Editors and operating systems
 .vscode/
+.idea/
 .DS_Store
 Thumbs.db
