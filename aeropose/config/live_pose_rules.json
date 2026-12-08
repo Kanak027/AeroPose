@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "notice": "Example geometric reference bands only. They are not clinical thresholds and require validation by a qualified yoga instructor before use.",
+  "settings": {
+    "minimum_joint_coverage": 0.5,
+    "hold_minimum_joint_coverage": 0.75,
+    "score_bands": {
+      "green_min": 85,
+      "yellow_min": 65
+    },
+    "feedback": {
+      "smoothing_alpha": 0.35,
+      "persistence_frames": 4,
+      "clear_frames": 4,
+      "cooldown_seconds": 8,
+      "max_visible": 2
+    },
+    "hold": {
+      "target_options_seconds": [30, 60],
+      "alignment_score_min": 80,
+      "bad_posture_action": "pause",
+      "pause_on_low_confidence": true
+    }
+  },
+  "asanas": {
+    "Warrior II": {
+      "checks": [
+        {"feature": "left_elbow", "op": "range", "lo": 150, "hi": 180, "msg_low": "Extend your left arm", "msg_high": "Soften your left elbow", "tolerance_deg": 25, "weight": 1.0},
+        {"feature": "right_elbow", "op": "range", "lo": 150, "hi": 180, "msg_low": "Extend your right arm", "msg_high": "Soften your right elbow", "tolerance_deg": 25, "weight": 1.0},
+        {"feature": "left_shoulder", "op": "range", "lo": 65, "hi": 125, "msg_low": "Raise your left arm toward shoulder height", "msg_high": "Lower your left arm toward shoulder height", "tolerance_deg": 25, "weight": 1.0},
+        {"feature": "right_shoulder", "op": "range", "lo": 65, "hi": 125, "msg_low": "Raise your right arm toward shoulder height", "msg_high": "Lower your right arm toward shoulder height", "tolerance_deg": 25, "weight": 1.0},
+        {"feature": "left_knee", "op": "range", "lo": 80, "hi": 180, "msg_low": "Adjust your left knee bend", "msg_high": "Adjust your left knee bend", "tolerance_deg": 35, "weight": 0.8},
+        {"feature": "right_knee", "op": "range", "lo": 80, "hi": 180, "msg_low": "Adjust your right knee bend", "msg_high": "Adjust your right knee bend", "tolerance_deg": 35, "weight": 0.8}
+      ]
+    },
+    "Tree Pose": {
+      "checks": [
+        {"feature": "left_hip", "op": "range", "lo": 70, "hi": 180, "msg_low": "Adjust your left hip position", "msg_high": "Adjust your left hip position", "tolerance_deg": 35, "weight": 1.0},
+        {"feature": "right_hip", "op": "range", "lo": 70, "hi": 180, "msg_low": "Adjust your right hip position", "msg_high": "Adjust your right hip position", "tolerance_deg": 35, "weight": 1.0},
+        {"feature": "left_knee", "op": "range", "lo": 60, "hi": 180, "msg_low": "Adjust your left leg position", "msg_high": "Adjust your left leg position", "tolerance_deg": 40, "weight": 1.0},
+        {"feature": "right_knee", "op": "range", "lo": 60, "hi": 180, "msg_low": "Adjust your right leg position", "msg_high": "Adjust your right leg position", "tolerance_deg": 40, "weight": 1.0},
+        {"feature": "left_shoulder", "op": "range", "lo": 35, "hi": 180, "msg_low": "Adjust your left arm position", "msg_high": "Adjust your left arm position", "tolerance_deg": 35, "weight": 0.8},
+        {"feature": "right_shoulder", "op": "range", "lo": 35, "hi": 180, "msg_low": "Adjust your right arm position", "msg_high": "Adjust your right arm position", "tolerance_deg": 35, "weight": 0.8}
+      ]
+    },
+    "Downward-Facing Dog": {
+      "checks": [
+        {"feature": "left_shoulder", "op": "range", "lo": 25, "hi": 115, "msg_low": "Adjust your left shoulder angle", "msg_high": "Adjust your left shoulder angle", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "right_shoulder", "op": "range", "lo": 25, "hi": 115, "msg_low": "Adjust your right shoulder angle", "msg_high": "Adjust your right shoulder angle", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "left_hip", "op": "range", "lo": 45, "hi": 145, "msg_low": "Adjust your hip position", "msg_high": "Adjust your hip position", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "right_hip", "op": "range", "lo": 45, "hi": 145, "msg_low": "Adjust your hip position", "msg_high": "Adjust your hip position", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "left_knee", "op": "range", "lo": 125, "hi": 180, "msg_low": "Lengthen your left leg as comfortable", "msg_high": "Adjust your left leg position", "tolerance_deg": 25, "weight": 0.8},
+        {"feature": "right_knee", "op": "range", "lo": 125, "hi": 180, "msg_low": "Lengthen your right leg as comfortable", "msg_high": "Adjust your right leg position", "tolerance_deg": 25, "weight": 0.8}
+      ]
+    },
+    "Cobra Pose": {
+      "checks": [
+        {"feature": "left_elbow", "op": "range", "lo": 85, "hi": 180, "msg_low": "Adjust your left elbow bend", "msg_high": "Adjust your left elbow position", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "right_elbow", "op": "range", "lo": 85, "hi": 180, "msg_low": "Adjust your right elbow bend", "msg_high": "Adjust your right elbow position", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "left_shoulder", "op": "range", "lo": 35, "hi": 150, "msg_low": "Adjust your left shoulder position", "msg_high": "Adjust your left shoulder position", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "right_shoulder", "op": "range", "lo": 35, "hi": 150, "msg_low": "Adjust your right shoulder position", "msg_high": "Adjust your right shoulder position", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "left_hip", "op": "range", "lo": 100, "hi": 180, "msg_low": "Lengthen your torso comfortably", "msg_high": "Adjust your hip position", "tolerance_deg": 30, "weight": 0.8},
+        {"feature": "right_hip", "op": "range", "lo": 100, "hi": 180, "msg_low": "Lengthen your torso comfortably", "msg_high": "Adjust your hip position", "tolerance_deg": 30, "weight": 0.8}
+      ]
+    },
+    "Triangle Pose": {
+      "checks": [
+        {"feature": "left_shoulder", "op": "range", "lo": 35, "hi": 145, "msg_low": "Adjust your left arm position", "msg_high": "Adjust your left arm position", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "right_shoulder", "op": "range", "lo": 35, "hi": 145, "msg_low": "Adjust your right arm position", "msg_high": "Adjust your right arm position", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "left_hip", "op": "range", "lo": 45, "hi": 160, "msg_low": "Adjust your hip hinge", "msg_high": "Adjust your hip hinge", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "right_hip", "op": "range", "lo": 45, "hi": 160, "msg_low": "Adjust your hip hinge", "msg_high": "Adjust your hip hinge", "tolerance_deg": 30, "weight": 1.0},
+        {"feature": "left_knee", "op": "range", "lo": 135, "hi": 180, "msg_low": "Lengthen your left leg as comfortable", "msg_high": "Adjust your left leg position", "tolerance_deg": 25, "weight": 0.8},
+        {"feature": "right_knee", "op": "range", "lo": 135, "hi": 180, "msg_low": "Lengthen your right leg as comfortable", "msg_high": "Adjust your right leg position", "tolerance_deg": 25, "weight": 0.8}
+      ]
+    }
+  }
+}

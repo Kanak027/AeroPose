@@ -2,14 +2,14 @@
 import time
 import numpy as np
 import cv2
-from .config import Config, ANGLE_NAMES, CONNECTIONS, MEASURED, PREDICTED
-from .pose_extractor import PoseExtractor
-from .kalman_gate import GatedKalman
-from .angles import angle_sequence
-from .dtw_align import reliability, StreamingDTW
-from .pipeline import load_features
-from .scoring import assess, format_report, advice, severity
-from . import db
+from ..config import Config, ANGLE_NAMES, CONNECTIONS, MEASURED, PREDICTED
+from ..pose_extractor import PoseExtractor
+from ..kalman_gate import GatedKalman
+from ..angles import angle_sequence
+from ..dtw_align import reliability, StreamingDTW
+from ..pipeline import load_features
+from ..scoring import assess, format_report, advice, severity
+from .. import db
 
 COL = {0: (0, 200, 0), 1: (0, 165, 255), 2: (0, 0, 255)}   # BGR: measured green, predicted orange, unreliable red
 

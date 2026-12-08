@@ -67,3 +67,38 @@ random frame split, so its accuracy is optimistic and must not be reported as
 unseen-participant performance. For the report, run the full extraction with
 `--resume`, fill `audit/manifest.csv`, and train with `--manifest`.
 Tests: python selftest.py && python selftest_multi.py
+
+## Live Yoga Mode (single-person webcam)
+
+Live Yoga Mode uses the webcam and the existing MediaPipe Pose Landmarker. It does not use
+the YogNet sample classifier: select one of the supported asanas manually.
+
+    streamlit run aeropose/ui/streamlit_app.py
+
+The app requests a 640x480 mirrored camera stream. Grant camera permission in Windows and close
+other apps that may be using the webcam. Press **Start camera** and press **Stop camera** before
+leaving the page so both camera and MediaPipe resources are released. The app does not record or
+save webcam video. The first run downloads the pose model into `models/`.
+
+Supported selections: Warrior II, Tree Pose, Downward-Facing Dog, Cobra Pose, and Triangle Pose.
+The configurable example bands are in `aeropose/config/live_pose_rules.json`; every band is
+illustrative, geometric-only, non-clinical, and requires instructor validation before use.
+
+Live scores compare reliable joint angles with those configured bands. Missing or low-confidence
+joints are omitted rather than scored as correct. Overall scores are weighted over the currently
+valid joints and withheld when coverage is too low. Feedback is smoothed, shown only after a
+persistence period, limited to two priority items, cooled down, and cleared after the posture is
+reliably corrected. Pose holds pause on low confidence and pause (or reset, per configuration) on
+misalignment. Scores do not measure medical safety or instructor proficiency.
+
+The UI reports the measured processing FPS and MediaPipe callback latency; 15–20 FPS is a target,
+not a guarantee, and depends on camera, CPU, lighting, and pose complexity. Session summaries
+contain duration, scores, corrections, and hold time only. Optional JSON/CSV exports are written
+under `session_exports/`; no raw camera frames are included.
+
+Troubleshooting:
+- If the camera cannot open, check Windows camera privacy permissions and close video-call apps.
+- If the camera disconnects, Live Yoga Mode stops and releases the capture object; reconnect it and restart.
+- If the pose model is missing, the default model is downloaded automatically; provide internet access.
+- If the skeleton or score is unavailable, move back until the full body is visible and improve lighting.
+- Existing `python -m aeropose.cli live --ref ...` remains the separate reference-video assessment mode.

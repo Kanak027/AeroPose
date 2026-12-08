@@ -12,6 +12,7 @@ Yoga Postures Dataset/
 features*/
 audit/
 refs/
+session_exports/
 *.mp4
 *.mov
 *.avi

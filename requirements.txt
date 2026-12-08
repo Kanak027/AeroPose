@@ -1,7 +1,7 @@
 mediapipe>=0.10.14
 opencv-python>=4.8
 numpy>=1.24
-streamlit
+streamlit>=1.37
 pandas
 scikit-learn
 joblib
