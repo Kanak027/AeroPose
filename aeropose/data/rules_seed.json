@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "note": "SEED RULES - draft thresholds. Review with a yoga instructor, then run tools/calibrate_rules.py to add data-driven ranges.",
+  "asanas": {
+    "tadasana": {
+      "checks": [
+        {"feature": "left_elbow",  "op": "min", "value": 160, "when": "arms_overhead", "msg": "Straighten your left elbow",  "keep": true},
+        {"feature": "right_elbow", "op": "min", "value": 160, "when": "arms_overhead", "msg": "Straighten your right elbow", "keep": true},
+        {"feature": "left_knee",   "op": "min", "value": 165, "msg": "Straighten your left knee",  "keep": true},
+        {"feature": "right_knee",  "op": "min", "value": 165, "msg": "Straighten your right knee", "keep": true},
+        {"feature": "feet_gap_ratio", "op": "max", "value": 0.6, "msg": "Put your feet together", "keep": true}
+      ]
+    }
+  }
+}

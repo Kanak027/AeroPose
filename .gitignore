@@ -1,0 +1,31 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data, generated features, and video outputs
+Data for YogNet A Two-Stream Network for Realtime Multiperson Yoga Action Recognition and Posture Correction/
+Yoga Postures Dataset/
+features*/
+audit/
+refs/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.npz
+*.db
+
+# Downloaded pose asset and locally generated models
+models/*
+!models/yognet_sample_asana_clf.joblib
+*.report.json
+
+# Local secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
